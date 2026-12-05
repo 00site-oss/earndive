@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installer &amp; File Customizer - GetPaidNow</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .installer-steps {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .step-tab-btn {
+      background: linear-gradient(180deg, #f5f8fc 0%, #d8e4f2 100%);
+      border: 1px solid #7f9db9;
+      padding: 6px 12px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      color: #143f91;
+    }
+    .step-tab-btn.active {
+      background: linear-gradient(180deg, #3269c7 0%, #174494 100%);
+      color: #ffd800;
+      border-color: #0e2e6b;
+    }
+    .code-editor-area {
+      width: 100%;
+      min-height: 280px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 2px solid #1c4e9e;
+      padding: 10px;
+      resize: vertical;
+    }
+    .install-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .file-pill {
+      display: inline-block;
+      background: #eef5fd;
+      border: 1px solid #8ea8c7;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="admin-header">
+      <div class="admin-coin-icon">$</div>
+      <div class="admin-header-text">
+        <h1>GetPaidNow Pre-Install &amp; Configuration Wizard</h1>
+        <div class="admin-header-sub">
+          Evolution-Style Installer &bull; <a href="index.html">Live Site</a> &bull; <a href="admin.html">Admin Panel</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="panel-body">
+      <div id="installToast" class="toast-banner"></div>
+
+      <div class="installer-steps">
+        <button class="step-tab-btn active" data-step="step-config">1. Pre-Install Settings (URLs &amp; Admin Login)</button>
+        <button class="step-tab-btn" data-step="step-files">2. Modify Project Files (config.js / style.css / code.gs / Custom JS)</button>
+        <button class="step-tab-btn" data-step="step-export">3. Apply &amp; Download Pre-Configured Files</button>
+      </div>
+
+      <div id="step-config" class="panel-box">
+        <div class="panel-header-blue">
+          <span class="star-icon">★</span>
+          <span>Pre-Install <span class="gold-text">Apps Script, URL &amp; Admin Credentials</span></span>
+          <span class="star-icon">★</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-row">
+            <label for="cfgAppsScriptUrl">Apps Script Web App URL:</label>
+            <input type="text" id="cfgAppsScriptUrl" placeholder="https://script.google.com/macros/s/YOUR_ID/exec" />
+          </div>
+          <div class="form-row">
+            <label for="cfgSiteUrl">Correct Site URL:</label>
+            <input type="text" id="cfgSiteUrl" placeholder="https://yourdomain.com/getpaidnow/" />
+          </div>
+          <div class="form-row">
+            <label for="cfgSiteTitle">Site Title:</label>
+            <input type="text" id="cfgSiteTitle" value="GetPaidNow.com - Earn Cash Online!" />
+          </div>
+          <div class="form-row">
+            <label for="cfgAdminUser">Admin Username:</label>
+            <input type="text" id="cfgAdminUser" value="admin" />
+          </div>
+          <div class="form-row">
+            <label for="cfgAdminPass">Admin Password:</label>
+            <input type="text" id="cfgAdminPass" value="admin123" />
+          </div>
+          <div class="form-row">
+            <label for="cfgMinCashout">Min Cashout ($):</label>
+            <input type="number" id="cfgMinCashout" step="0.50" value="10.00" />
+          </div>
+          <div class="form-row">
+            <label for="cfgAnnouncement">Promo / Status Bar:</label>
+            <input type="text" id="cfgAnnouncement" value="This site is always under construction... more ways to earn coming soon!" />
+          </div>
+
+          <div class="install-actions-bar">
+            <button class="green-cta-btn" id="savePreInstallBtn" style="max-width:280px;">Save Pre-Install Settings</button>
+            <button class="classic-btn" id="testAppsScriptBtn">Test Apps Script Connection</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="step-files" class="panel-box" style="display:none;">
+        <div class="panel-header-blue">
+          <span class="star-icon">★</span>
+          <span>Modify <span class="gold-text">Project Files &amp; Custom Scripts</span></span>
+          <span class="star-icon">★</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-row" style="max-width:380px;">
+            <label for="fileEditorSelector">Select File to Edit:</label>
+            <select id="fileEditorSelector">
+              <option value="config.js">config.js (Generated Configuration)</option>
+              <option value="custom_js">Custom .js Hook (Injected into app.js)</option>
+              <option value="style.css">style.css (Theme &amp; Layout Stylesheet)</option>
+              <option value="code.gs">code.gs (Google Sheets Apps Script)</option>
+            </select>
+          </div>
+          <textarea id="fileEditorTextarea" class="code-editor-area" spellcheck="false"></textarea>
+          <div class="install-actions-bar">
+            <button class="classic-btn-primary" id="applyFileEditBtn">Save File Changes</button>
+            <button class="classic-btn" id="downloadCurrentFileBtn">Download This File</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="step-export" class="panel-box" style="display:none;">
+        <div class="panel-header-blue">
+          <span class="star-icon">★</span>
+          <span>Export <span class="gold-text">Pre-Installed config.js &amp; Bundle</span></span>
+          <span class="star-icon">★</span>
+        </div>
+        <div class="panel-body">
+          <p class="welcome-copy">
+            Your pre-installed configuration is ready. Download the updated <strong>config.js</strong> below to drop straight into your project folder alongside <code>index.html</code>, <code>admin.html</code>, <code>style.css</code>, <code>app.js</code>, and <code>code.gs</code>.
+          </p>
+          <div style="margin-bottom:8px;">
+            <span class="file-pill">index.html</span>
+            <span class="file-pill">admin.html</span>
+            <span class="file-pill">install.html</span>
+            <span class="file-pill">style.css</span>
+            <span class="file-pill">app.js</span>
+            <span class="file-pill">config.js</span>
+            <span class="file-pill">code.gs</span>
+          </div>
+          <textarea id="exportConfigPreview" class="code-editor-area" style="min-height:170px;" readonly></textarea>
+          <div class="install-actions-bar">
+            <button class="green-cta-btn" id="downloadConfigJsBtn" style="max-width:260px;">Download Updated config.js</button>
+            <button class="classic-btn" id="copyConfigJsBtn">Copy config.js to Clipboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      &copy; 2004 GetPaidNow.com Installer &bull; Pre-install configuration saved locally &amp; ready for export
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const OVERRIDE_KEY = "gpn_installer_overrides_v1";
+      const baseCfg = Object.assign({
+        WEB_APP_URL: "",
+        SITE_URL: "",
+        ADMIN_USER: "admin",
+        ADMIN_PASS: "admin123",
+        SITE_TITLE: "GetPaidNow.com - Earn Cash Online!",
+        MIN_CASHOUT: 10.0,
+        ANNOUNCEMENT: "This site is always under construction... more ways to earn coming soon!",
+        CUSTOM_JS_SNIPPET: ""
+      }, window.GPN_CONFIG || {});
+
+      let overrides = Object.assign({}, baseCfg, JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}"));
+      window.GPN_CONFIG = overrides;
+
+      function showToast(msg, isError = false) {
+        const el = document.getElementById("installToast");
+        el.textContent = msg;
+        el.className = "toast-banner show" + (isError ? " error" : "");
+        setTimeout(() => { el.className = "toast-banner"; }, 4000);
+      }
+
+      function buildConfigJsText(cfg) {
+        return `/**
+ * Pre-Installed GetPaidNow.com Configuration
+ * Generated via install.html
+ */
+window.GPN_CONFIG = {
+  WEB_APP_URL: ${JSON.stringify(cfg.WEB_APP_URL || "")},
+  SITE_URL: ${JSON.stringify(cfg.SITE_URL || "")},
+  ADMIN_USER: ${JSON.stringify(cfg.ADMIN_USER || "admin")},
+  ADMIN_PASS: ${JSON.stringify(cfg.ADMIN_PASS || "admin123")},
+  SITE_TITLE: ${JSON.stringify(cfg.SITE_TITLE || "GetPaidNow.com - Earn Cash Online!")},
+  MIN_CASHOUT: ${Number(cfg.MIN_CASHOUT) || 10.0},
+  ANNOUNCEMENT: ${JSON.stringify(cfg.ANNOUNCEMENT || "")},
+  CUSTOM_JS_SNIPPET: ${JSON.stringify(cfg.CUSTOM_JS_SNIPPET || "")}
+};
+`;
+      }
+
+      function populateInputs() {
+        document.getElementById("cfgAppsScriptUrl").value = overrides.WEB_APP_URL || "";
+        document.getElementById("cfgSiteUrl").value = overrides.SITE_URL || "";
+        document.getElementById("cfgSiteTitle").value = overrides.SITE_TITLE || "GetPaidNow.com - Earn Cash Online!";
+        document.getElementById("cfgAdminUser").value = overrides.ADMIN_USER || "admin";
+        document.getElementById("cfgAdminPass").value = overrides.ADMIN_PASS || "admin123";
+        document.getElementById("cfgMinCashout").value = overrides.MIN_CASHOUT || 10.0;
+        document.getElementById("cfgAnnouncement").value = overrides.ANNOUNCEMENT || "";
+        document.getElementById("exportConfigPreview").value = buildConfigJsText(overrides);
+        loadEditorFile();
+      }
+
+      function loadEditorFile() {
+        const sel = document.getElementById("fileEditorSelector").value;
+        const area = document.getElementById("fileEditorTextarea");
+        if (sel === "config.js") {
+          area.value = buildConfigJsText(overrides);
+        } else if (sel === "custom_js") {
+          area.value = overrides.CUSTOM_JS_SNIPPET || "// Write custom JavaScript enhancements here\n// Example: console.log('GetPaidNow custom hook loaded');\n";
+        } else if (sel === "style.css") {
+          area.value = overrides.customCss || "/* Add custom CSS overrides here */\n";
+        } else if (sel === "code.gs") {
+          area.value = "// Paste or edit your Google Apps Script code.gs here before copying into Extensions -> Apps Script.\n";
+        }
+      }
+
+      function triggerDownload(filename, content) {
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.querySelectorAll(".step-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".step-tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-step");
+          ["step-config", "step-files", "step-export"].forEach(id => {
+            document.getElementById(id).style.display = (id === target) ? "block" : "none";
+          });
+          document.getElementById("exportConfigPreview").value = buildConfigJsText(overrides);
+        });
+      });
+
+      document.getElementById("savePreInstallBtn").addEventListener("click", () => {
+        overrides.WEB_APP_URL = document.getElementById("cfgAppsScriptUrl").value.trim();
+        overrides.SITE_URL = document.getElementById("cfgSiteUrl").value.trim();
+        overrides.SITE_TITLE = document.getElementById("cfgSiteTitle").value.trim();
+        overrides.ADMIN_USER = document.getElementById("cfgAdminUser").value.trim() || "admin";
+        overrides.ADMIN_PASS = document.getElementById("cfgAdminPass").value || "admin123";
+        overrides.MIN_CASHOUT = Number(document.getElementById("cfgMinCashout").value) || 10.0;
+        overrides.ANNOUNCEMENT = document.getElementById("cfgAnnouncement").value;
+
+        localStorage.setItem(OVERRIDE_KEY, JSON.stringify(overrides));
+        window.GPN_CONFIG = overrides;
+        document.getElementById("exportConfigPreview").value = buildConfigJsText(overrides);
+        showToast("Pre-install settings saved! Admin login & Apps Script URL updated.");
+      });
+
+      document.getElementById("testAppsScriptBtn").addEventListener("click", async () => {
+        const url = document.getElementById("cfgAppsScriptUrl").value.trim();
+        if (!url) {
+          showToast("Enter an Apps Script Web App URL first to test live connection.", true);
+          return;
+        }
+        try {
+          const res = await fetch(`${url}?action=getPublicData`);
+          const data = await res.json();
+          if (data && data.ok) {
+            showToast("Success! Connected to Google Apps Script Web App.");
+          } else {
+            showToast("Endpoint responded, but check script permissions/action.", true);
+          }
+        } catch (err) {
+          showToast("Could not reach URL: " + err.message, true);
+        }
+      });
+
+      document.getElementById("fileEditorSelector").addEventListener("change", loadEditorFile);
+
+      document.getElementById("applyFileEditBtn").addEventListener("click", () => {
+        const sel = document.getElementById("fileEditorSelector").value;
+        const val = document.getElementById("fileEditorTextarea").value;
+        if (sel === "custom_js") {
+          overrides.CUSTOM_JS_SNIPPET = val;
+        } else if (sel === "style.css") {
+          overrides.customCss = val;
+          const styleEl = document.createElement("style");
+          styleEl.textContent = val;
+          document.head.appendChild(styleEl);
+        }
+        localStorage.setItem(OVERRIDE_KEY, JSON.stringify(overrides));
+        document.getElementById("exportConfigPreview").value = buildConfigJsText(overrides);
+        showToast(`Saved changes for ${sel}!`);
+      });
+
+      document.getElementById("downloadCurrentFileBtn").addEventListener("click", () => {
+        const sel = document.getElementById("fileEditorSelector").value;
+        const filename = sel === "custom_js" ? "custom.js" : sel;
+        triggerDownload(filename, document.getElementById("fileEditorTextarea").value);
+      });
+
+      document.getElementById("downloadConfigJsBtn").addEventListener("click", () => {
+        triggerDownload("config.js", buildConfigJsText(overrides));
+      });
+
+      document.getElementById("copyConfigJsBtn").addEventListener("click", () => {
+        navigator.clipboard.writeText(buildConfigJsText(overrides));
+        showToast("Copied pre-installed config.js to clipboard!");
+      });
+
+      populateInputs();
+    })();
+  </script>
+</body>
+</html>
