@@ -3,540 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GetPaidNow.com - Earn Cash Online!</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Main Website</title>
+  <!-- Stylesheet is intentionally left empty until installation is completed -->
+  <link id="main-stylesheet" rel="stylesheet" href="" />
 </head>
 <body>
-  <div class="page-wrapper">
-    <header class="top-banner">
-      <div class="brand-left">
-        <div class="money-bag-badge">$</div>
-        <h1 class="site-title" id="headerSiteTitle">GetPaidNow.com - Earn Cash Online!</h1>
-      </div>
-      <div class="brand-right">
-        <span class="cash-stack-graphic" aria-hidden="true">💵🪙</span>
-        <div class="cha-ching-burst">CHA-<br />CHING!</div>
-      </div>
-    </header>
-
-    <nav class="main-nav">
-      <button class="nav-link-btn active" data-view="home">Home</button>
-      <span class="nav-sep">|</span>
-      <button class="nav-link-btn" data-view="surveys">Surveys</button>
-      <span class="nav-sep">|</span>
-      <button class="nav-link-btn" data-view="offers">Offers</button>
-      <span class="nav-sep">|</span>
-      <button class="nav-link-btn" data-view="cashout">Cash Out</button>
-      <span class="nav-sep">|</span>
-      <button class="nav-link-btn" data-view="affiliate">Affiliate</button>
-      <span class="nav-sep">|</span>
-      <button class="nav-link-btn" data-view="faq">FAQ</button>
-      <span class="nav-sep">|</span>
-      <button class="nav-link-btn" data-view="contact">Contact Us</button>
-      <span class="nav-user-status" id="navUserStatus"></span>
+  <header id="site-header">
+    <h1>Main Website</h1>
+    <nav id="site-nav">
+      <a href="/index.html">Home</a>
+      <a href="/admin.html">Admin</a>
     </nav>
+  </header>
 
-    <main class="content-grid">
-      <div>
-        <div id="globalToast" class="toast-banner"></div>
+  <main id="main-content">
+    <section id="status-banner">
+      <p id="install-status">Checking installation status...</p>
+    </section>
+    <section id="welcome-section">
+      <h2>Welcome</h2>
+      <p>This site displays unstyled HTML while <code>install.html</code> is present. Once installation finishes and <code>install.html</code> is removed, <code>style.css</code> is loaded automatically.</p>
+    </section>
+  </main>
 
-        <div id="memberStatsBar" class="member-stats-bar" style="display:none;">
-          <div class="stat-chip">
-            <span class="label">Overall Score</span>
-            <span class="val" id="statOverallScore">0 / 100</span>
-          </div>
-          <div class="stat-chip">
-            <span class="label">Tier &amp; Multiplier</span>
-            <span class="val" id="statTierMult">Bronze (1.0x)</span>
-          </div>
-          <div class="stat-chip">
-            <span class="label">30-Day Quizzes</span>
-            <span class="val" id="statQuizzes30d">0</span>
-          </div>
-          <div class="stat-chip">
-            <span class="label">Cashout Balance</span>
-            <span class="val" id="statBalance">$0.00</span>
-          </div>
-        </div>
-
-        <section id="view-home" class="panel-box">
-          <div class="panel-header-blue">
-            <span class="star-icon">★</span>
-            <span>Get Paid to <span class="gold-text">Complete Surveys and Offers!</span></span>
-            <span class="star-icon">★</span>
-          </div>
-          <div class="panel-body">
-            <p class="welcome-copy">
-              Welcome to GetPaidNow.com! We pay you cash for your opinion.<br />
-              It's easy, fun, and <span class="free-red">FREE</span> to join!
-            </p>
-            <hr class="dashed-divider" />
-            <h2 class="section-green-title" id="offersSectionTitle">Featured Offers &ndash; Get Paid Now!</h2>
-
-            <table class="offers-table">
-              <thead>
-                <tr>
-                  <th style="width: 30%;">Offer</th>
-                  <th style="width: 44%;">Description</th>
-                  <th style="width: 26%;">Payout</th>
-                </tr>
-              </thead>
-              <tbody id="offersTableBody">
-                <tr>
-                  <td colspan="3" style="text-align:center;">Loading offers from Google Sheets...</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div class="construction-bar">
-              <div>
-                <span>⚠️</span>
-                <span id="announcementText">This site is always <strong>under construction...</strong> more ways to earn coming soon!</span>
-              </div>
-              <span aria-hidden="true">🚜</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="view-cashout" class="panel-box" style="display:none;">
-          <div class="panel-header-blue">
-            <span class="star-icon">★</span>
-            <span>Cash Out <span class="gold-text">Your Earnings!</span></span>
-            <span class="star-icon">★</span>
-          </div>
-          <div class="panel-body">
-            <p class="welcome-copy">
-              Minimum cashout starts at <strong id="minCashoutLabel">$10.00</strong>. Higher <strong>Overall Scores</strong> unlock Platinum multipliers up to <strong>1.50x</strong> on every quiz!
-            </p>
-            <div id="cashoutFormWrap">
-              <div class="form-row">
-                <label><strong>Available Balance:</strong></label>
-                <span id="cashoutAvailDisplay" style="font-weight:bold; color:#166b1d;">$0.00</span>
-              </div>
-              <div class="form-row">
-                <label for="cashoutAmount">Amount ($ / pts):</label>
-                <input type="number" id="cashoutAmount" step="0.01" min="1" placeholder="10.00" />
-              </div>
-              <div class="form-row">
-                <label for="cashoutMethod">Payout Method:</label>
-                <select id="cashoutMethod">
-                  <option value="PayPal">PayPal Instant</option>
-                  <option value="Check">Mailed Check</option>
-                  <option value="Gift Card">Amazon / Visa Gift Card</option>
-                </select>
-              </div>
-              <div class="form-row">
-                <label for="cashoutDest">Email / Address:</label>
-                <input type="text" id="cashoutDest" placeholder="you@example.com" />
-              </div>
-              <button class="green-cta-btn" id="submitCashoutBtn" style="margin-top:8px;">Request Cash Out Now!</button>
-            </div>
-          </div>
-        </section>
-
-        <section id="view-info" class="panel-box" style="display:none;">
-          <div class="panel-header-blue">
-            <span class="star-icon">★</span>
-            <span id="infoPanelTitle">Information</span>
-            <span class="star-icon">★</span>
-          </div>
-          <div class="panel-body" id="infoPanelBody"></div>
-        </section>
-      </div>
-
-      <aside>
-        <div class="sidebar-box" id="authSidebarBox">
-          <h3 class="join-title">
-            <span class="gold-star">☆</span> Join <span class="free-red">FREE</span> Today! <span class="gold-star">☆</span>
-          </h3>
-          <p class="join-sub">It's fast, free, and takes less than 1 minute!</p>
-
-          <div id="signupFormBox">
-            <div class="form-row">
-              <label for="regUsername">Username:</label>
-              <input type="text" id="regUsername" />
-            </div>
-            <div class="form-row">
-              <label for="regEmail">Email:</label>
-              <input type="email" id="regEmail" />
-            </div>
-            <div class="form-row">
-              <label for="regPassword">Password:</label>
-              <input type="password" id="regPassword" />
-            </div>
-            <div class="form-row">
-              <label for="regConfirm">Confirm Password:</label>
-              <input type="password" id="regConfirm" />
-            </div>
-            <div class="checkbox-row">
-              <input type="checkbox" id="regAgree" checked />
-              <label for="regAgree">Yes, I want to earn cash online!</label>
-            </div>
-            <button class="green-cta-btn" id="signUpBtn">Sign Up Now!</button>
-            <p class="terms-note">
-              By signing up, you agree to our <a href="#terms" id="termsLink">Terms &amp; Privacy Policy</a>.<br />
-              Already a member? <a href="#login" id="switchToLoginLink"><strong>Member Login</strong></a>
-            </p>
-          </div>
-
-          <div id="loginFormBox" style="display:none;">
-            <div class="form-row">
-              <label for="loginUsername">Username/Email:</label>
-              <input type="text" id="loginUsername" placeholder="johndoe" />
-            </div>
-            <div class="form-row">
-              <label for="loginPassword">Password:</label>
-              <input type="password" id="loginPassword" placeholder="pass123" />
-            </div>
-            <button class="green-cta-btn" id="loginBtn" style="margin-top:6px;">Member Login</button>
-            <p class="terms-note">
-              Need an account? <a href="#signup" id="switchToSignupLink"><strong>Join FREE Today!</strong></a>
-            </p>
-          </div>
-
-          <div id="loggedInBox" style="display:none; text-align:center;">
-            <p style="margin:4px 0 8px 0;">
-              Welcome back, <strong id="memberWelcomeName" style="color:#143f91;"></strong>!<br />
-              Tier: <strong id="memberSidebarTier">Bronze</strong> (<span id="memberSidebarMult">1.0x</span>)
-            </p>
-            <button class="green-cta-btn" id="sidebarCashoutBtn">Cash Out ($<span id="sidebarBalSpan">0.00</span>)</button>
-            <p class="terms-note">
-              <a href="#logout" id="logoutLink">Log Out</a>
-            </p>
-          </div>
-        </div>
-
-        <div class="sidebar-box cashout-promo">
-          <div class="treasure-chest-icon" aria-hidden="true">💰</div>
-          <div>
-            <h4>Cash Out<br />Starting at $10!</h4>
-            <p>Get paid by Check,<br />PayPal or Gift Cards!</p>
-          </div>
-        </div>
-      </aside>
-    </main>
-
-    <footer class="site-footer">
-      &copy; 2004 GetPaidNow.com &bull; All Rights Reserved &bull;
-      <span id="syncModeBadge">Connected to Google Sheets Engine</span> &bull;
-      <a href="admin.html">Admin Panel</a> &bull;
-      <a href="install.html">Installer (install.html)</a>
-    </footer>
-  </div>
-
-  <div class="modal-backdrop" id="quizModal">
-    <div class="modal-window">
-      <div class="modal-header">
-        <span id="quizModalTitle">Complete Quiz &amp; Earn</span>
-        <button class="classic-btn" id="closeQuizModalBtn">X</button>
-      </div>
-      <div class="modal-body" id="quizModalBody"></div>
-    </div>
-  </div>
-
-  <script src="config.js"></script>
-  <script src="app.js"></script>
   <script>
-    (function () {
-      let currentUser = JSON.parse(localStorage.getItem("gpn_current_user") || "null");
-      let publicState = { settings: { minCashoutPts: 10 }, quizzes: [] };
-      let activeQuiz = null;
-
-      function showToast(msg, isError = false) {
-        const el = document.getElementById("globalToast");
-        el.textContent = msg;
-        el.className = "toast-banner show" + (isError ? " error" : "");
-        setTimeout(() => { el.className = "toast-banner"; }, 4500);
-      }
-
-      function renderUserUI() {
-        const signupBox = document.getElementById("signupFormBox");
-        const loginBox = document.getElementById("loginFormBox");
-        const loggedBox = document.getElementById("loggedInBox");
-        const statsBar = document.getElementById("memberStatsBar");
-        const navStatus = document.getElementById("navUserStatus");
-
-        if (currentUser) {
-          signupBox.style.display = "none";
-          loginBox.style.display = "none";
-          loggedBox.style.display = "block";
-          statsBar.style.display = "grid";
-
-          document.getElementById("memberWelcomeName").textContent = currentUser.username;
-          document.getElementById("memberSidebarTier").textContent = currentUser.tier;
-          document.getElementById("memberSidebarMult").textContent = currentUser.multiplier.toFixed(2) + "x";
-          document.getElementById("sidebarBalSpan").textContent = currentUser.balance.toFixed(2);
-
-          document.getElementById("statOverallScore").textContent = currentUser.overallScore + " / 100";
-          document.getElementById("statTierMult").textContent = `${currentUser.tier} (${currentUser.multiplier.toFixed(2)}x)`;
-          document.getElementById("statQuizzes30d").textContent = currentUser.quizzes30d;
-          document.getElementById("statBalance").textContent = "$" + currentUser.balance.toFixed(2);
-          document.getElementById("cashoutAvailDisplay").textContent = "$" + currentUser.balance.toFixed(2);
-          navStatus.textContent = `Logged in: ${currentUser.username} ($${currentUser.balance.toFixed(2)})`;
-        } else {
-          signupBox.style.display = "block";
-          loginBox.style.display = "none";
-          loggedBox.style.display = "none";
-          statsBar.style.display = "none";
-          navStatus.textContent = "";
-        }
-      }
-
-      function renderOffers(filterCategory = null) {
-        const tbody = document.getElementById("offersTableBody");
-        const icons = ["😊", "🎁", "💻", "⭐", "🎯", "💵"];
-        let list = publicState.quizzes || [];
-        if (filterCategory) {
-          list = list.filter(q => (q.category || "").toLowerCase().includes(filterCategory.toLowerCase()));
-        }
-        if (list.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">No active quizzes/offers available right now.</td></tr>`;
-          return;
-        }
-        const mult = currentUser ? currentUser.multiplier : 1.0;
-        tbody.innerHTML = list.map((q, idx) => {
-          const minPay = (q.baseOffer * mult).toFixed(2);
-          const maxPay = ((q.baseOffer + 2.0) * mult).toFixed(2);
-          const icon = q.icon || icons[idx % icons.length];
-          const desc = q.description || `${q.category} quiz (${q.totalQs} questions) &bull; Peak Boost +$${Number(q.peakBoost).toFixed(2)}`;
-          return `
-            <tr>
-              <td>
-                <div class="offer-name-cell">
-                  <span class="offer-icon">${icon}</span>
-                  <a class="offer-link" data-quiz-id="${q.quizId}">${q.title}</a>
-                </div>
-              </td>
-              <td>${desc}</td>
-              <td class="payout-cell">
-                <div class="payout-badge">
-                  <span>$${minPay} - $${maxPay}</span>
-                  <span class="mini-bag">$</span>
-                  <button class="take-quiz-btn" data-quiz-id="${q.quizId}">Start</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join("");
-
-        tbody.querySelectorAll("[data-quiz-id]").forEach(el => {
-          el.addEventListener("click", () => openQuiz(el.getAttribute("data-quiz-id")));
+    async function checkInstallFileExists() {
+      try {
+        const res = await fetch("./install.html", {
+          method: "HEAD",
+          cache: "no-store"
         });
+        return res.ok;
+      } catch (err) {
+        return false;
       }
+    }
 
-      async function openQuiz(quizId) {
-        if (!currentUser) {
-          showToast("Please Sign Up or Log In on the right sidebar first to earn cash!", true);
-          document.getElementById("regUsername").focus();
-          return;
-        }
-        const quiz = publicState.quizzes.find(q => q.quizId === quizId);
-        const res = await window.GPN_API.get("getQuizQuestions", { quizId });
-        if (!res.ok || !res.questions || res.questions.length === 0) {
-          showToast("This quiz has no questions yet. Add questions in Admin Panel.", true);
-          return;
-        }
-        activeQuiz = { quiz, questions: res.questions };
-        document.getElementById("quizModalTitle").textContent = `${quiz.title} — Base Offer $${quiz.baseOffer.toFixed(2)} + Up to $2.00 Accuracy Tip`;
-        const body = document.getElementById("quizModalBody");
-        body.innerHTML = res.questions.map(q => `
-          <div class="quiz-question-card">
-            <h4>Q${q.qNum}. ${q.text}</h4>
-            ${["A", "B", "C", "D"].map(letter => `
-              <label class="quiz-option-label">
-                <input type="radio" name="q_${q.qNum}" value="${letter}" />
-                <strong>${letter}:</strong> ${q.options[letter]}
-              </label>
-            `).join("")}
-          </div>
-        `).join("") + `<button class="green-cta-btn" id="submitQuizAnswersBtn">Submit Quiz &amp; Collect Payout!</button>`;
-
-        document.getElementById("quizModal").classList.add("open");
-        document.getElementById("submitQuizAnswersBtn").addEventListener("click", submitActiveQuiz);
+    async function isInstallationComplete() {
+      const installExists = await checkInstallFileExists();
+      if (installExists) {
+        localStorage.removeItem("site_installed");
+        return false;
       }
+      return true;
+    }
 
-      async function submitActiveQuiz() {
-        if (!activeQuiz || !currentUser) return;
-        const answers = {};
-        for (const q of activeQuiz.questions) {
-          const picked = document.querySelector(`input[name="q_${q.qNum}"]:checked`);
-          if (!picked) {
-            showToast(`Please answer Question ${q.qNum} before submitting.`, true);
-            return;
-          }
-          answers[q.qNum] = picked.value;
-        }
-        const btn = document.getElementById("submitQuizAnswersBtn");
-        btn.disabled = true;
-        btn.textContent = "Calculating Offer Payout...";
+    (async () => {
+      const statusEl = document.getElementById("install-status");
+      const sheetEl = document.getElementById("main-stylesheet");
+      const installed = await isInstallationComplete();
 
-        const res = await window.GPN_API.post("submitQuiz", {
-          userId: currentUser.userId,
-          quizId: activeQuiz.quiz.quizId,
-          answers
-        });
-        document.getElementById("quizModal").classList.remove("open");
-
-        if (res.ok) {
-          if (res.user) {
-            currentUser = res.user;
-            localStorage.setItem("gpn_current_user", JSON.stringify(currentUser));
-          }
-          renderUserUI();
-          renderOffers();
-          showToast(`CHA-CHING! You scored ${res.correct}/${res.totalQs} and earned +$${Number(res.payout).toFixed(2)}!`);
-        } else {
-          showToast(res.error || "Failed to submit quiz.", true);
-        }
+      if (installed) {
+        sheetEl.href = "./style.css";
+        statusEl.textContent = "Installation complete. Stylesheet loaded.";
+      } else {
+        sheetEl.removeAttribute("href");
+        statusEl.textContent = "Installation pending (install.html detected). Running without style.css.";
       }
-
-      function switchView(view) {
-        document.querySelectorAll(".nav-link-btn").forEach(b => {
-          b.classList.toggle("active", b.getAttribute("data-view") === view);
-        });
-        document.getElementById("view-home").style.display = (view === "home" || view === "surveys" || view === "offers") ? "block" : "none";
-        document.getElementById("view-cashout").style.display = (view === "cashout") ? "block" : "none";
-        document.getElementById("view-info").style.display = (view === "affiliate" || view === "faq" || view === "contact") ? "block" : "none";
-
-        if (view === "home") {
-          document.getElementById("offersSectionTitle").textContent = "Featured Offers – Get Paid Now!";
-          renderOffers(null);
-        } else if (view === "surveys") {
-          document.getElementById("offersSectionTitle").textContent = "Paid Surveys – Share Your Opinion!";
-          renderOffers("Survey");
-        } else if (view === "offers") {
-          document.getElementById("offersSectionTitle").textContent = "Instant Cash Offers & Trials!";
-          renderOffers(null);
-        } else if (view === "affiliate") {
-          document.getElementById("infoPanelTitle").textContent = "Affiliate Referral Program";
-          document.getElementById("infoPanelBody").innerHTML = `<p>Share your referral link and earn <strong>15% lifetime bonus points</strong> on every quiz your friends complete!</p>`;
-        } else if (view === "faq") {
-          document.getElementById("infoPanelTitle").textContent = "Frequently Asked Questions";
-          document.getElementById("infoPanelBody").innerHTML = `
-            <p><strong>How are quiz payouts calculated?</strong><br/>Every quiz pays a $2.00 Base Pay + $0.20 per question + Peak Boost + up to $2.00 Accuracy Tip, multiplied by your Tier Multiplier (1.0x to 1.5x).</p>
-            <p><strong>When can I cash out?</strong><br/>Once your Cashout Balance reaches $${Number(publicState.settings.minCashoutPts || 10).toFixed(2)}, click Cash Out in the top navigation bar.</p>
-          `;
-        } else if (view === "contact") {
-          document.getElementById("infoPanelTitle").textContent = "Contact GetPaidNow Support";
-          document.getElementById("infoPanelBody").innerHTML = `<p>Need help with a payout or quiz? Email <strong>support@getpaidnow.com</strong> with your Username and Request ID.</p>`;
-        }
-      }
-
-      document.querySelectorAll(".nav-link-btn").forEach(btn => {
-        btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
-      });
-
-      document.getElementById("switchToLoginLink").addEventListener("click", (e) => {
-        e.preventDefault();
-        document.getElementById("signupFormBox").style.display = "none";
-        document.getElementById("loginFormBox").style.display = "block";
-      });
-
-      document.getElementById("switchToSignupLink").addEventListener("click", (e) => {
-        e.preventDefault();
-        document.getElementById("loginFormBox").style.display = "none";
-        document.getElementById("signupFormBox").style.display = "block";
-      });
-
-      document.getElementById("signUpBtn").addEventListener("click", async () => {
-        const username = document.getElementById("regUsername").value;
-        const email = document.getElementById("regEmail").value;
-        const password = document.getElementById("regPassword").value;
-        const confirm = document.getElementById("regConfirm").value;
-        if (!document.getElementById("regAgree").checked) {
-          showToast("Please check the agreement box first.", true);
-          return;
-        }
-        if (password !== confirm) {
-          showToast("Passwords do not match.", true);
-          return;
-        }
-        const res = await window.GPN_API.post("registerUser", { username, email, password });
-        if (res.ok && res.user) {
-          currentUser = res.user;
-          localStorage.setItem("gpn_current_user", JSON.stringify(currentUser));
-          renderUserUI();
-          renderOffers();
-          showToast("Welcome to GetPaidNow.com! Account created in Google Sheets.");
-        } else {
-          showToast(res.error || "Sign up failed.", true);
-        }
-      });
-
-      document.getElementById("loginBtn").addEventListener("click", async () => {
-        const username = document.getElementById("loginUsername").value;
-        const password = document.getElementById("loginPassword").value;
-        const res = await window.GPN_API.post("loginUser", { username, password });
-        if (res.ok && res.user) {
-          currentUser = res.user;
-          localStorage.setItem("gpn_current_user", JSON.stringify(currentUser));
-          renderUserUI();
-          renderOffers();
-          showToast("Logged in as " + currentUser.username + "!");
-        } else {
-          showToast(res.error || "Login failed.", true);
-        }
-      });
-
-      document.getElementById("logoutLink").addEventListener("click", (e) => {
-        e.preventDefault();
-        currentUser = null;
-        localStorage.removeItem("gpn_current_user");
-        renderUserUI();
-        renderOffers();
-        showToast("You have been logged out.");
-      });
-
-      document.getElementById("sidebarCashoutBtn").addEventListener("click", () => switchView("cashout"));
-
-      document.getElementById("submitCashoutBtn").addEventListener("click", async () => {
-        if (!currentUser) {
-          showToast("Please log in first to request a cashout.", true);
-          return;
-        }
-        const amount = document.getElementById("cashoutAmount").value;
-        const method = document.getElementById("cashoutMethod").value;
-        const destination = document.getElementById("cashoutDest").value;
-        const res = await window.GPN_API.post("requestCashout", {
-          userId: currentUser.userId,
-          amount,
-          method,
-          destination
-        });
-        if (res.ok) {
-          if (res.user) {
-            currentUser = res.user;
-            localStorage.setItem("gpn_current_user", JSON.stringify(currentUser));
-          }
-          renderUserUI();
-          showToast(`Cashout request ${res.requestId} submitted to Google Sheets!`);
-        } else {
-          showToast(res.error || "Cashout failed.", true);
-        }
-      });
-
-      document.getElementById("closeQuizModalBtn").addEventListener("click", () => {
-        document.getElementById("quizModal").classList.remove("open");
-      });
-
-      (async function init() {
-        document.getElementById("syncModeBadge").textContent = window.GPN_API.isLiveSheets()
-          ? "Live Google Sheets Sync Active"
-          : "Local Demo Mode (Configure Web App URL in install.html or config.js)";
-        const res = await window.GPN_API.get("getPublicData");
-        if (res.ok) {
-          publicState = res;
-          if (res.settings) {
-            document.getElementById("headerSiteTitle").textContent = res.settings.siteName || "GetPaidNow.com - Earn Cash Online!";
-            document.getElementById("minCashoutLabel").textContent = "$" + Number(res.settings.minCashoutPts || 10).toFixed(2);
-            if (res.settings.announcement) {
-              document.getElementById("announcementText").textContent = res.settings.announcement;
-            }
-          }
-        }
-        renderUserUI();
-        renderOffers();
-      })();
     })();
   </script>
 </body>
